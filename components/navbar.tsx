@@ -34,38 +34,48 @@ export function Navbar() {
       return;
     }
 
-    const handleScroll = () => {
-      const scrollPosition = window.scrollY + window.innerHeight / 3;
+    const sectionIds = scrollSections.map((s) => s.id);
+    const elements = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
 
-      const contactEl = document.getElementById("contact");
-      if (contactEl) {
-        const contactTop = contactEl.offsetTop;
-        setIsNearContact(
-          window.scrollY + window.innerHeight * 0.55 > contactTop,
-        );
-      }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
 
-      for (let i = scrollSections.length - 1; i >= 0; i--) {
-        const { id, activeName } = scrollSections[i];
-        const element = document.getElementById(id);
-        if (element) {
-          const { offsetTop } = element;
-          if (scrollPosition >= offsetTop) {
-            setActiveSection(activeName);
-            return;
+        if (visible.length > 0) {
+          const id = visible[0].target.id;
+          const match = scrollSections.find((s) => s.id === id);
+          if (match) {
+            setActiveSection(match.activeName);
+            setIsNearContact(id === "contact");
           }
+        } else if (window.scrollY < 300) {
+          setActiveSection("Home");
+          setIsNearContact(false);
         }
-      }
+      },
+      { threshold: [0.15, 0.4, 0.7], rootMargin: "-20% 0px -35% 0px" },
+    );
 
+    elements.forEach((el) => observer.observe(el));
+
+    // Reset to Home when scrolled to the very top.
+    const handleTop = () => {
       if (window.scrollY < 300) {
         setActiveSection("Home");
         setIsNearContact(false);
       }
     };
+    window.addEventListener("scroll", handleTop, { passive: true });
+    handleTop();
 
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", handleTop);
+    };
   }, [pathname]);
 
   return (
@@ -101,7 +111,7 @@ export function Navbar() {
                 "relative shrink-0 px-3 py-2 text-[10px] uppercase tracking-[0.16em] transition-all duration-300 sm:px-4 sm:py-1.5 sm:text-[11px] sm:tracking-[0.10em]",
                 isActive
                   ? "bg-[#00ffc6] text-black shadow-[0_0_25px_rgba(255,255,255,0.18)]"
-                  : "text-zinc-100 hover:text-[#00ffc6]",
+                  : "nav-underline text-zinc-100 hover:text-[#00ffc6]",
               )}
             >
               {isActive && (
