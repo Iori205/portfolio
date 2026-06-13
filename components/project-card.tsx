@@ -1,4 +1,5 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Badge } from "@/components/ui/badge"
 import { ArrowUpRight, ExternalLink } from "lucide-react"
 import Link from "next/link"
 
@@ -14,12 +15,12 @@ interface ProjectCardProps {
 
 export function ProjectCard({ title, description, category, role, outcome, tags, link }: ProjectCardProps) {
   return (
-    <Card className="void-card void-project-card group h-full border-white/[0.08] bg-transparent py-6">
+    <Card className="void-card group h-full border-white/[0.08] bg-transparent py-6 transition-colors duration-200 hover:border-white/[0.18]">
       <CardHeader className="gap-3 px-6">
         <div className="flex items-start justify-between">
-          <span className="void-tag-domain mb-2">
+          <Badge variant="secondary" className="mb-2 rounded-full border-white/[0.11] bg-white/[0.035] px-3 py-1 text-[10px] font-medium uppercase tracking-[0.18em] text-zinc-400">
             {category}
-          </span>
+          </Badge>
           <Link
             href={link}
             className="text-zinc-600 transition-colors hover:text-zinc-100"
@@ -44,9 +45,13 @@ export function ProjectCard({ title, description, category, role, outcome, tags,
         ) : null}
         <div className="flex flex-wrap gap-2.5">
           {tags.map((tag) => (
-            <span key={tag} className="void-tag-tech">
+            <Badge
+              key={tag}
+              variant="outline"
+              className="rounded-full border-white/[0.1] bg-black/15 px-3 py-1 text-[11px] font-normal text-zinc-400"
+            >
               {tag}
-            </span>
+            </Badge>
           ))}
         </div>
         {link !== "#" ? (

@@ -4,12 +4,9 @@ import type React from "react";
 import { sendEmail } from "@/app/actions/send-email";
 import { Button } from "@/components/ui/button";
 import { Copy } from "lucide-react";
-import { motion } from "framer-motion";
 import { useState } from "react";
 import { ScrambleText } from "./ScrambleText";
 import { SectionShell, StatusEyebrow, VoidFrame } from "./ui-primitives";
-
-const EASE = [0.16, 1, 0.3, 1] as const;
 
 export function ContactSection() {
   const [formData, setFormData] = useState({
@@ -43,25 +40,19 @@ export function ContactSection() {
 
   return (
     <SectionShell id="contact" variant="default">
-      <motion.div
-        initial={{ opacity: 0, y: 24 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.15 }}
-        transition={{ duration: 0.6, ease: EASE }}
-      >
-        <div className="mb-4 flex items-center justify-between">
-          <StatusEyebrow label="Let's collaborate" />
-          <button
-            type="button"
-            onClick={() => navigator.clipboard.writeText("sodoo53@gmail.com")}
-            className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--void-text-subtle)] transition-colors hover:text-[#00ffc6]"
-          >
-            <Copy className="h-3.5 w-3.5" />
-            <ScrambleText text="Copy Email" />
-          </button>
-        </div>
+      <div className="mb-4 flex items-center justify-between">
+        <StatusEyebrow label="Let's collaborate" />
+        <button
+          type="button"
+          onClick={() => navigator.clipboard.writeText("sodoo53@gmail.com")}
+          className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--void-text-subtle)] transition-colors hover:text-[#00ffc6]"
+        >
+          <Copy className="h-3.5 w-3.5" />
+          <ScrambleText text="Copy Email" />
+        </button>
+      </div>
 
-        <VoidFrame className="bg-black px-7 py-7 md:px-8 md:py-8">
+      <VoidFrame className="bg-black px-7 py-7 md:px-8 md:py-8">
         <div className="mb-8">
           <h2 className="section-title text-[clamp(2rem,5vw,2.625rem)]">
             Let&apos;s Build
@@ -112,7 +103,6 @@ export function ContactSection() {
           </Button>
         </form>
       </VoidFrame>
-      </motion.div>
     </SectionShell>
   );
 }

@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
-import { Reveal } from "@/app/_components";
 
 export const metadata: Metadata = {
   title: "About Me - Background, Education & Timeline",
@@ -55,31 +54,27 @@ export default function About() {
           </Link>
         </div>
 
-        <Reveal>
-          <section className="void-card p-7 md:p-8">
-            <h2 className="void-eyebrow text-xs uppercase">Background</h2>
-            <div className="void-copy mt-5 max-w-3xl space-y-3">
-              <p>Full-stack developer focused on building real-world systems used by actual users.</p>
-              <p>I&apos;ve built multiple production-style applications including dashboards, admin systems, and data-driven platforms.</p>
-              <p>My work centers around clean architecture, scalable backend systems, and solving practical problems.</p>
-            </div>
-          </section>
-        </Reveal>
+        <section className="void-card p-7 md:p-8">
+          <h2 className="void-eyebrow text-xs uppercase">Background</h2>
+          <div className="void-copy mt-5 max-w-3xl space-y-3">
+            <p>Full-stack developer focused on building real-world systems used by actual users.</p>
+            <p>I&apos;ve built multiple production-style applications including dashboards, admin systems, and data-driven platforms.</p>
+            <p>My work centers around clean architecture, scalable backend systems, and solving practical problems.</p>
+          </div>
+        </section>
 
-        <Reveal delay={0.1}>
-          <section className="void-card p-7 md:p-8">
-            <h2 className="void-eyebrow text-xs uppercase">Timeline</h2>
-            <div className="mt-5 grid gap-4 md:grid-cols-3">
-              {timeline.map((item) => (
-                <article key={`${item.year}-${item.title}`} className="rounded-md border border-white/[0.08] bg-black/20 p-4">
-                  <p className="text-xs uppercase tracking-[0.16em] text-zinc-500">{item.year}</p>
-                  <h3 className="mt-3 text-xl font-medium tracking-[0.01em] text-zinc-100">{item.title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-zinc-400">{item.description}</p>
-                </article>
-              ))}
-            </div>
-          </section>
-        </Reveal>
+        <section className="void-card p-7 md:p-8">
+          <h2 className="void-eyebrow text-xs uppercase">Timeline</h2>
+          <div className="mt-5 grid gap-4 md:grid-cols-3">
+            {timeline.map((item) => (
+              <article key={`${item.year}-${item.title}`} className="rounded-md border border-white/[0.08] bg-black/20 p-4">
+                <p className="text-xs uppercase tracking-[0.16em] text-zinc-500">{item.year}</p>
+                <h3 className="mt-3 text-xl font-medium tracking-[0.01em] text-zinc-100">{item.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-zinc-400">{item.description}</p>
+              </article>
+            ))}
+          </div>
+        </section>
       </main>
     </div>
   );
