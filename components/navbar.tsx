@@ -1,37 +1,57 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
+import { cn } from "@/lib/utils";
 
 const navLinks = [
-  { name: "Home", href: "#" },
-  { name: "Projects", href: "#projects" },
-  { name: "About", href: "#about" },
-  { name: "Contact", href: "#contact" },
+  { name: "Home", href: "/", hash: "#hero" },
+  { name: "Projects", href: "/", hash: "#projects" },
+  { name: "About", href: "/about", hash: "" },
+  { name: "Contact", href: "/", hash: "#contact" },
+];
+
+const scrollSections: { id: string; activeName: string }[] = [
+  { id: "projects", activeName: "Projects" },
+  { id: "skills", activeName: "Projects" },
+  { id: "contact", activeName: "Contact" },
 ];
 
 export function Navbar() {
+  const pathname = usePathname();
   const [activeSection, setActiveSection] = useState("Home");
+  const [isNearContact, setIsNearContact] = useState(false);
 
   useEffect(() => {
+    if (pathname !== "/") {
+      const current = navLinks.find((link) => link.href === pathname);
+      if (current) {
+        setActiveSection(current.name);
+      }
+      setIsNearContact(pathname === "/contact");
+      return;
+    }
+
     const handleScroll = () => {
-      const sections = ["projects", "about", "contact"];
       const scrollPosition = window.scrollY + window.innerHeight / 3;
 
-      for (const section of sections) {
-        const element = document.getElementById(section);
+      const contactEl = document.getElementById("contact");
+      if (contactEl) {
+        const contactTop = contactEl.offsetTop;
+        setIsNearContact(
+          window.scrollY + window.innerHeight * 0.55 > contactTop,
+        );
+      }
 
+      for (let i = scrollSections.length - 1; i >= 0; i--) {
+        const { id, activeName } = scrollSections[i];
+        const element = document.getElementById(id);
         if (element) {
-          const { offsetTop, offsetHeight } = element;
-
-          if (
-            scrollPosition >= offsetTop &&
-            scrollPosition < offsetTop + offsetHeight
-          ) {
-            setActiveSection(
-              section.charAt(0).toUpperCase() + section.slice(1),
-            );
+          const { offsetTop } = element;
+          if (scrollPosition >= offsetTop) {
+            setActiveSection(activeName);
             return;
           }
         }
@@ -39,46 +59,55 @@ export function Navbar() {
 
       if (window.scrollY < 300) {
         setActiveSection("Home");
+        setIsNearContact(false);
       }
     };
 
-    window.addEventListener("scroll", handleScroll);
-
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [pathname]);
 
   return (
     <motion.nav
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.7, delay: 0.3 }}
-      className="fixed bottom-6 left-1/2 z-50 -translate-x-1/2"
+      className={cn(
+        "nav-dock fixed left-1/2 z-50 w-full max-w-[calc(100vw-1.5rem)] -translate-x-1/2 px-3 transition-opacity duration-300 sm:max-w-none sm:px-0",
+        isNearContact ? "opacity-55 hover:opacity-100" : "opacity-100",
+      )}
+      aria-label="Main navigation"
     >
-      <div className="relative flex items-center gap-1 border border-white/[0.08] bg-black/40 px-2 py-2 backdrop-blur-xl shadow-[0_0_40px_rgba(0,0,0,0.45)]">
-        {/* VOID CORNERS */}
-        <div className="absolute left-0 top-0 h-3 w-3 border-l border-t border-white/20 " />
-        <div className="absolute right-0 top-0 h-3 w-3 border-r border-t border-white/20 " />
-        <div className="absolute bottom-0 left-0 h-3 w-3 border-b border-l border-white/20" />
-        <div className="absolute bottom-0 right-0 h-3 w-3 border-b border-r border-white/20" />
+      <div className="relative mx-auto flex w-fit max-w-full items-center gap-0.5 overflow-x-auto border border-[var(--void-border)] bg-black/80 p-1 shadow-[0_0_40px_rgba(0,0,0,0.45)] backdrop-blur-xl scrollbar-hide sm:gap-1 sm:px-2 sm:py-2">
+        <div className="pointer-events-none absolute left-0 top-0 h-3 w-3 border-l border-t border-white/40" />
+        <div className="pointer-events-none absolute right-0 top-0 h-3 w-3 border-r border-t border-white/40" />
+        <div className="pointer-events-none absolute bottom-0 left-0 h-3 w-3 border-b border-l border-white/40" />
+        <div className="pointer-events-none absolute bottom-0 right-0 h-3 w-3 border-b border-r border-white/40" />
 
         {navLinks.map((link) => {
           const isActive = activeSection === link.name;
+          const href =
+            pathname === "/" || link.href !== "/"
+              ? `${link.href}${link.hash}`
+              : link.hash || link.href;
 
           return (
             <Link
               key={link.name}
-              href={link.href}
+              href={href}
               onClick={() => setActiveSection(link.name)}
-              className={`relative rounded-full px-5 py-2.5 text-[11px] uppercase tracking-[0.18em] transition-all duration-300 ${
+              className={cn(
+                "relative shrink-0 px-3 py-2 text-[10px] uppercase tracking-[0.16em] transition-all duration-300 sm:px-4 sm:py-1.5 sm:text-[11px] sm:tracking-[0.10em]",
                 isActive
-                  ? "bg-white text-black shadow-[0_0_25px_rgba(255,255,255,0.18)]"
-                  : "text-zinc-500 hover:text-zinc-100"
-              }`}
+                  ? "bg-[#00ffc6] text-black shadow-[0_0_25px_rgba(255,255,255,0.18)]"
+                  : "text-zinc-100 hover:text-[#00ffc6]",
+              )}
             >
               {isActive && (
                 <motion.div
                   layoutId="active-pill"
-                  className="absolute inset-0 -z-10 rounded-full bg-white"
+                  className="absolute inset-0 -z-10 bg-[#00ffc6]"
                   transition={{
                     type: "spring",
                     stiffness: 280,
@@ -86,7 +115,6 @@ export function Navbar() {
                   }}
                 />
               )}
-
               <span className="relative z-10">{link.name}</span>
             </Link>
           );

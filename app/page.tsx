@@ -8,12 +8,11 @@ import {
 
 export default function Home() {
   return (
-    <div className="min-h-screen  pb-14">
-      <main className="space-y-20 md:space-y-24">
+    <div className="min-h-screen pb-nav pt-12">
+      <main className="home-main">
         <HeroSection />
         <FeaturedProjectsSection />
         <SkillsOverviewSection />
-
         <ContactSection />
         <HomeFooter />
       </main>

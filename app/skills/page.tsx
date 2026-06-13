@@ -83,8 +83,8 @@ export default function Hobbies() {
   ];
 
   return (
-    <div className="min-h-screen pt-28 pb-14 md:pt-32">
-      <main className="void-shell space-y-12 md:space-y-14">
+    <div className="min-h-screen page-top pb-nav">
+      <main className="void-shell space-y-[var(--section-gap)]">
         <div className="flex items-center justify-between gap-4">
           <div>
             <p className="void-eyebrow text-xs uppercase">Technical stack</p>
