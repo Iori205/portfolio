@@ -31,7 +31,7 @@ export function ProjectCard({ title, description, category, role, outcome, tags,
         </div>
         <CardTitle className="text-[1.28rem] font-medium leading-tight tracking-[0.01em] text-zinc-100">{title}</CardTitle>
         {role ? (
-          <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-lime-300/70">
+          <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[color:var(--void-accent)]">
             {role}
           </p>
         ) : null}
@@ -39,7 +39,7 @@ export function ProjectCard({ title, description, category, role, outcome, tags,
       </CardHeader>
       <CardContent className="space-y-5 px-6">
         {outcome ? (
-          <div className="border-l border-lime-300/35 pl-4 font-geist text-sm leading-[1.6] text-zinc-300">
+          <div className="border-l border-[color:var(--void-accent)] pl-4 font-geist text-sm leading-[1.6] text-zinc-300">
             {outcome}
           </div>
         ) : null}

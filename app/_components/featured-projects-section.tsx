@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowUpRight, LayoutGrid, List } from "lucide-react";
+import { ArrowUpRight, LayoutGrid, List, Plus } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { SectionHeader, SectionShell } from "./ui-primitives";
@@ -131,55 +131,61 @@ export function FeaturedProjectsSection() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-50px" }}
-          className="scrollbar-hide flex snap-x snap-mandatory gap-6 overflow-x-auto overflow-y-hidden pb-6"
+          className="grid gap-x-6 gap-y-16 md:grid-cols-2 lg:gap-x-8 lg:gap-y-20"
         >
           {projects.map((project) => (
             <motion.a
               key={project.title}
               href={project.link}
               variants={itemVariants}
-              className="group relative min-w-[85vw] snap-center overflow-hidden rounded-[24px] bg-[#0A0A0A] transition-all duration-500 hover:-translate-y-1 md:min-w-[520px] xl:min-w-[620px]"
+              className="group block transition-transform duration-500 hover:-translate-y-1"
               whileHover={{
                 boxShadow: "0 25px 80px rgba(0,0,0,0.45)",
               }}
             >
-              <div className="relative aspect-[16/10] overflow-hidden">
+              <div className="relative aspect-[16/10] overflow-hidden rounded-[18px] border border-[var(--void-border)] bg-[#0A0A0A]">
                 <Image
                   src={project.image}
                   alt={project.title}
                   fill
-                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent opacity-70" />
               </div>
 
-              <div className="p-7 md:p-8">
-                <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-                  <div className="flex gap-10">
-                    <div>
-                      <span className="void-eyebrow mb-2 block text-[10px]">
-                        Project
-                      </span>
-                      <h3 className="text-2xl font-medium tracking-tight text-white">
-                        {project.title}
-                      </h3>
-                    </div>
-                    <div className="hidden md:block">
-                      <span className="void-eyebrow mb-2 block text-[10px]">
-                        About
-                      </span>
-                      <p className="void-copy max-w-[240px] text-sm">
-                        {project.description}
-                      </p>
-                    </div>
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    {project.tags.map((tag) => (
-                      <span key={tag} className="void-tag rounded-full">
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
+              <div className="grid gap-5 pt-5 lg:grid-cols-[0.9fr_1.2fr_auto] lg:items-start">
+                <div>
+                  <span className="void-eyebrow mb-3 block font-mono text-[10px] uppercase">
+                    Project
+                  </span>
+                  <h3 className="text-lg font-medium leading-tight tracking-[-0.01em] text-white">
+                    {project.title}
+                  </h3>
+                </div>
+
+                <div>
+                  <span className="void-eyebrow mb-3 block font-mono text-[10px] uppercase">
+                    About
+                  </span>
+                  <p className="void-copy max-w-[320px] text-[15px] leading-[1.45]">
+                    {project.description}
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap gap-2 lg:max-w-[210px] lg:justify-end">
+                  {project.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="void-tag rounded-full px-3 py-2 font-mono text-[10px] leading-none"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--void-text-subtle)] transition-colors group-hover:text-white lg:col-span-3">
+                  Open project
+                  <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </div>
               </div>
             </motion.a>
@@ -207,10 +213,10 @@ export function FeaturedProjectsSection() {
                 onMouseEnter={() => setHoveredItem(project.title)}
                 onMouseLeave={() => setHoveredItem(null)}
               >
-                <div className="group flex items-center justify-between py-6">
-                  <div className="w-48 shrink-0">
+                <div className="group grid min-h-[118px] grid-cols-[minmax(0,1fr)_auto_2rem] items-center gap-6 py-5 md:min-h-[132px] md:gap-8 md:py-6 lg:grid-cols-[190px_minmax(260px,1fr)_250px_260px_2rem] lg:gap-6 lg:py-0">
+                  <div className="min-w-0">
                     <h3
-                      className={`text-lg font-medium transition-colors duration-200 ${
+                      className={`text-[15px] font-medium leading-none tracking-[-0.01em] transition-colors duration-200 md:text-[17px] ${
                         isHovered
                           ? "text-white"
                           : "text-[var(--void-text-subtle)] group-hover:text-white"
@@ -219,32 +225,34 @@ export function FeaturedProjectsSection() {
                       {project.title}
                     </h3>
                   </div>
-                  <div className="hidden flex-1 px-8 md:block">
+                  <div className="hidden min-w-0 lg:block">
                     <p
-                      className={`text-sm transition-all duration-200 ${
+                      className={`max-w-[330px] text-[15px] leading-[1.35] transition-all duration-200 ${
                         isHovered
-                          ? "void-copy opacity-100"
+                          ? "text-[var(--void-text-muted)] opacity-100"
                           : "text-transparent opacity-0"
                       }`}
                     >
                       {project.description}
                     </p>
                   </div>
-                  <div className="mr-8 flex shrink-0 gap-2">
+                  <div className="flex shrink-0 justify-end gap-2 lg:justify-start">
                     {project.tags.map((tag) => (
                       <span
                         key={tag}
-                        className={`void-tag rounded-full transition-colors duration-200 ${
-                          isHovered ? "text-white" : "text-[var(--void-text-subtle)]"
+                        className={`void-tag rounded-full px-3 py-2 font-mono text-[10px] leading-none transition-colors duration-200 ${
+                          isHovered
+                            ? "text-white"
+                            : "text-[var(--void-text-subtle)]"
                         }`}
                       >
                         {tag}
                       </span>
                     ))}
                   </div>
-                  <div className="relative mr-6 hidden h-28 w-48 shrink-0 lg:block">
+                  <div className="pointer-events-none hidden h-[132px] w-[260px] lg:block">
                     <div
-                      className={`absolute inset-0 overflow-hidden rounded-lg transition-all duration-300 ${
+                      className={`relative h-full w-full overflow-hidden rounded-lg transition-all duration-300 ${
                         isHovered
                           ? "scale-100 opacity-100"
                           : "scale-95 opacity-0"
@@ -259,13 +267,13 @@ export function FeaturedProjectsSection() {
                     </div>
                   </div>
                   <div
-                    className={`flex h-8 w-8 shrink-0 items-center justify-center transition-all duration-200 ${
+                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-white/[0.03] transition-all duration-200 ${
                       isHovered
-                        ? "text-white opacity-100"
-                        : "text-[var(--void-text-subtle)] opacity-0"
+                        ? "text-white"
+                        : "text-[var(--void-text-subtle)]"
                     }`}
                   >
-                    <ArrowUpRight className="h-5 w-5" />
+                    <Plus className="h-4 w-4" />
                   </div>
                 </div>
               </motion.a>

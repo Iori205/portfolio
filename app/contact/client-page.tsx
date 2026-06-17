@@ -74,7 +74,7 @@ export default function ClientInfoPage() {
           <VoidFrame className="void-card border-0 bg-transparent px-6 py-6 md:px-8 md:py-8">
             <div className="flex flex-col items-center gap-6 text-center sm:flex-row sm:text-left">
               <div className="flex h-14 w-14 shrink-0 items-center justify-center border border-[var(--void-border)] bg-white/[0.04]">
-                <Download className="h-6 w-6 text-lime-400" />
+                <Download className="h-6 w-6 text-[var(--void-accent)]" />
               </div>
               <div className="flex-1 space-y-2">
                 <h2 className="font-mono text-lg font-bold uppercase tracking-[0.06em] text-white">
@@ -104,7 +104,7 @@ export default function ClientInfoPage() {
                 className="void-card group flex items-center gap-4 border-white/[0.08] bg-transparent p-5 transition-colors hover:border-white/[0.18]"
               >
                 <div className="flex h-10 w-10 items-center justify-center border border-[var(--void-border)] bg-black/30">
-                  <social.icon className="h-5 w-5 text-zinc-400 transition-colors group-hover:text-lime-400" />
+                  <social.icon className="h-5 w-5 text-zinc-400 transition-colors group-hover:text-[var(--void-accent)]" />
                 </div>
                 <div className="min-w-0 flex-1">
                   <h3 className="font-mono text-sm uppercase tracking-[0.12em] text-white">

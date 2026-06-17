@@ -9,13 +9,13 @@ import { cn } from "@/lib/utils";
 const navLinks = [
   { name: "Home", href: "/", hash: "#hero" },
   { name: "Projects", href: "/", hash: "#projects" },
-  { name: "About", href: "/about", hash: "" },
+  { name: "Skills", href: "/", hash: "#skills" },
   { name: "Contact", href: "/", hash: "#contact" },
 ];
 
 const scrollSections: { id: string; activeName: string }[] = [
   { id: "projects", activeName: "Projects" },
-  { id: "skills", activeName: "Projects" },
+  { id: "skills", activeName: "Skills" },
   { id: "contact", activeName: "Contact" },
 ];
 
@@ -26,10 +26,10 @@ export function Navbar() {
 
   useEffect(() => {
     if (pathname !== "/") {
-      const current = navLinks.find((link) => link.href === pathname);
-      if (current) {
-        setActiveSection(current.name);
-      }
+      if (pathname === "/projects") setActiveSection("Projects");
+      else if (pathname === "/skills") setActiveSection("Skills");
+      else if (pathname === "/contact") setActiveSection("Contact");
+      else setActiveSection("Home");
       setIsNearContact(pathname === "/contact");
       return;
     }
@@ -73,13 +73,30 @@ export function Navbar() {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.7, delay: 0.3 }}
-      className={cn(
-        "nav-dock fixed left-1/2 z-50 w-full max-w-[calc(100vw-1.5rem)] -translate-x-1/2 px-3 transition-opacity duration-300 sm:max-w-none sm:px-0",
-        isNearContact ? "opacity-55 hover:opacity-100" : "opacity-100",
-      )}
+      className="
+nav-dock fixed left-1/2 z-50 w-full max-w-[calc(100vw-1.5rem)] -translate-x-1/2 px-3 sm:max-w-none sm:px-0
+"
       aria-label="Main navigation"
     >
-      <div className="relative mx-auto flex w-fit max-w-full items-center gap-0.5 overflow-x-auto border border-[var(--void-border)] bg-black/80 p-1 shadow-[0_0_40px_rgba(0,0,0,0.45)] backdrop-blur-xl scrollbar-hide sm:gap-1 sm:px-2 sm:py-2">
+      <div
+        className="
+    relative
+    mx-auto
+    flex
+    w-fit
+    max-w-full
+    items-center
+    gap-1
+    overflow-x-auto
+    border
+    border-[var(--void-border)]
+    bg-black/70
+    px-2
+    py-2
+    backdrop-blur-sm
+    scrollbar-hide
+  "
+      >
         <div className="pointer-events-none absolute left-0 top-0 h-3 w-3 border-l border-t border-white/40" />
         <div className="pointer-events-none absolute right-0 top-0 h-3 w-3 border-r border-t border-white/40" />
         <div className="pointer-events-none absolute bottom-0 left-0 h-3 w-3 border-b border-l border-white/40" />
@@ -98,20 +115,20 @@ export function Navbar() {
               href={href}
               onClick={() => setActiveSection(link.name)}
               className={cn(
-                "relative shrink-0 px-3 py-2 text-[10px] uppercase tracking-[0.16em] transition-all duration-300 sm:px-4 sm:py-1.5 sm:text-[11px] sm:tracking-[0.10em]",
+                "relative shrink-0 px-4 py-2 text-[11px] font-mono uppercase tracking-[0.12em] transition-all duration-300",
                 isActive
-                  ? "bg-[#00ffc6] text-black shadow-[0_0_25px_rgba(255,255,255,0.18)]"
-                  : "text-zinc-100 hover:text-[#00ffc6]",
+                  ? "border border-white bg-white text-black"
+                  : "border border-transparent text-zinc-500 hover:text-white",
               )}
             >
               {isActive && (
                 <motion.div
                   layoutId="active-pill"
-                  className="absolute inset-0 -z-10 bg-[#00ffc6]"
+                  className="absolute inset-0 -z-10 bg-white"
                   transition={{
                     type: "spring",
-                    stiffness: 280,
-                    damping: 24,
+                    stiffness: 260,
+                    damping: 26,
                   }}
                 />
               )}

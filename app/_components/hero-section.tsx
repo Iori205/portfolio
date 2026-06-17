@@ -70,20 +70,12 @@ export function HeroSection() {
 
             <Link href="/contact" className="shrink-0 pt-5">
               <Button
-                className="
-                  void-btn
-                  box-border
-                  !h-[40px]
-                  !min-h-[40px]
-                  !w-[109px]
-                  !min-w-[109px]
-                  !px-0
-                  text-[11px]
-                  tracking-[0.18em]
-                  uppercase
-                "
+                className="font-mono
+              text-[14px]
+              leading-[1.55]
+              tracking-[-0.01em]"
               >
-                <ScrambleText text="Get In Touch" className="font-mono" />
+                Get In Touch
               </Button>
             </Link>
           </div>
@@ -106,7 +98,7 @@ export function HeroSection() {
             className="
               mt-4
               font-mono
-              text-[13px]
+              text-[14px]
               leading-[1.55]
               tracking-[-0.01em]
               text-[#9a9a9a]
